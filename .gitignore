@@ -1,0 +1,10 @@
+.env
+.env.*
+*.env
+*.local
+*.log
+node_modules/
+private/
+fit-check-log*.json
+sample-ink-listing*.png
+fit-check*.csv

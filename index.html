@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit Check — Ink listing review</title>
+<meta name="description" content="Inspect US ink listings against the manufacturer's model lists. Spot a one-digit mismatch, find the source and export the reviewed rows.">
+<style>
+:root{--paper:#f6f5ef;--terra:#c32908;--coral:#ff5937;--ink:#17221e;--mute:#56605b;--line:#dedfd7;--cream:#f8f8f4;--forest:#175c48;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 'Inter','Helvetica Neue',Arial,sans-serif;color:var(--ink);background:var(--paper);letter-spacing:-.018em}button,a,input,textarea,select{color:inherit;font:inherit}button,select,summary,a{cursor:pointer}a{color:var(--forest);text-underline-offset:3px}button{background:none;padding:0;border:0;letter-spacing:-.013em}button:disabled{opacity:.45;cursor:default}button:not(:disabled):hover{filter:brightness(.94)}:focus-visible{outline:3px solid #1170e2;outline-offset:3px}h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.045em;line-height:1.1}h2{font-size:23px}h3{font-size:18px}small,.muted{font-size:13px;color:var(--mute)}[hidden]{display:none!important}.mono{font-family:var(--mono);letter-spacing:0}.frame{width:min(1180px,93%);margin:auto}.h{display:flex;align-items:center;gap:11px}.wrap{flex-wrap:wrap}.spread{justify-content:space-between}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:41px;padding:8px 15px;border-radius:8px;font-weight:600;font-size:14px;border:1px solid #cdcec6;background:white;transition:transform .15s}.btn:not(:disabled):active{transform:translateY(1px)}.btn.dark{background:var(--ink);color:white;border-color:var(--ink)}.btn.warm{background:#fc6036;color:#171f1c;border-color:#fc6036}.btn.slim{min-height:35px;font-size:13px;padding:7px 12px}svg{flex-shrink:0;vertical-align:middle}.over{font:600 11px/1.38 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--mute)}.plain{font-size:14px;font-weight:600}.plain:hover{text-decoration:underline;text-underline-offset:4px}header{border-bottom:1px solid #d7d8d0}header .frame{padding:19px 0;gap:16px}.brand{font-size:26px;font-weight:800;letter-spacing:-.07em;display:flex;gap:9px;align-items:center}.logo{background:var(--ink);border-radius:9px;padding:5px}.headsub{border-left:1px solid #cdd0c5;padding-left:18px;margin-left:7px}.tools{gap:24px}.status{display:inline-flex;gap:8px;align-items:center;font-size:13px;line-height:1.5;font-weight:600;color:#34423d}.status:before{content:'';height:8px;width:8px;border-radius:50%;background:#557763;box-shadow:0 0 0 4px #e5eadf}.title{padding:39px 0 23px;align-items:end}.title p{margin-top:10px;color:#4f5e55;max-width:690px;font-size:16px}.title h1{font-size:clamp(36px,4vw,55px);letter-spacing:-.062em;font-weight:650}.title h1 span{color:var(--terra)}.mini{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:14px}.tabs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;background:#eaeae2;border:1px solid #deded7;border-radius:9px;padding:3px}.tabs button{border-radius:6px;padding:8px 14px;font-size:13px;font-weight:600;color:#465148}.tabs button[aria-pressed=true]{background:white;color:#16201c;box-shadow:0 1px 3px #1b261212}.pairsel{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--mute)}select{border-radius:7px;border:1px solid #d6d6ca;background:white;font-family:var(--mono);font-weight:600;padding:9px 12px;font-size:13px;max-width:100%;color:var(--ink)}.columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start}.panel{border-radius:16px;background:#fff;border:1px solid #dcddd5;box-shadow:0 2px 3px #16302005;overflow:hidden}.panelhd{padding:18px 21px;min-height:61px;border-bottom:1px solid #ecece6}.panelhd h2{font-size:17px;letter-spacing:-.028em}.panelhd small{font:12px var(--mono)}.sheet{padding:17px}.art{display:flex;align-items:center;justify-content:space-around;position:relative;overflow:hidden;height:223px;border-radius:9px;background:radial-gradient(ellipse at 28% 6%,#fff1c9,transparent 74%),#f2dcaa;color:#19221e;isolation:isolate}.art:before{content:'';position:absolute;inset:0;z-index:-1;opacity:.26;background-image:radial-gradient(#8a744e 0.5px,transparent 1px);background-size:6px 6px}.artcopy{padding-left:21px;flex:1;position:relative;z-index:2}.artcopy .over{color:#3f493b;font-weight:700;font-size:10px;letter-spacing:.15em}.number{font-size:clamp(74px,8vw,113px);line-height:.99;font-weight:800;letter-spacing:-.1em;margin:7px 0 7px -4px}.artcopy .black{display:flex;gap:9px;align-items:center;font-weight:bold;font-size:17px;letter-spacing:-.02em}.artcopy .black:before{content:'';width:13px;height:13px;border-radius:50%;background:#1b2420}.art svg{width:48%;height:107%;max-width:250px}.sheet .smallcap{font-size:11px;padding:7px 2px 15px;color:#5b675c}.sheet h3{padding:2px 4px 10px;font-size:15px;letter-spacing:-.03em}.modelList{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:9px}.claim{width:100%;display:grid;grid-template-columns:24px 1fr 54px 95px;gap:9px;text-align:left;align-items:center;padding:13px 14px;border-bottom:1px solid #eceee8;background:#fff;position:relative}.claim:last-child{border-bottom:0}.claim .idx{color:#758178;font:12px var(--mono)}.claim:hover{background:#f7f7f2}.claim[aria-pressed=true]{background:#f5f7f4;box-shadow:inset 3px 0 var(--forest)}.claim.review[aria-pressed=true]{background:#fff1e9;box-shadow:inset 3px 0 var(--coral)}.claim.abstain[aria-pressed=true]{background:#fff9e8;box-shadow:inset 3px 0 #bd8429}.claim .name{font:600 15px var(--mono)}.claim .code{font:13px var(--mono);color:var(--mute)}.pill{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:12px;line-height:1.3;font-weight:600;padding:5px 8px;border-radius:6px;white-space:nowrap}.claim .pill{justify-self:end}.pill.review{background:#ffdfd1;color:#a82b10}.pill.match{background:#e1f3ea;color:#165e45}.pill.abstain{background:#fff0c7;color:#795014}.pill.marked{background:#e9ebea;color:#28352f}.sheetfoot{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 3px 0}.sheetfoot p{font-size:13px;color:var(--mute)}.detail{padding:22px}.summary{font-size:13px;font-weight:bold;color:var(--forest)}.summary.warn{color:#ae341c}.bigmodel{font:700 clamp(21px,2.5vw,28px)/1.18 var(--mono);letter-spacing:-.045em}.issue{margin-top:14px;font-size:22px}.summaryBlock{display:flex;align-items:center;gap:12px}.issueText{color:#526055;font-size:14px;margin-top:8px}.compare{margin:18px 0 14px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.numBox{padding:14px 17px;border-radius:10px;background:#f2f3ee}.numBox.recommend{background:#e5f5ed}.numBox.bad{background:#fff0e8;color:#ae300f}.numBox strong{display:block;font-size:38px;line-height:1.12;letter-spacing:-.045em;padding:6px 0 3px}.numBox .over{font-size:10px;color:inherit;opacity:.83}.numBox small{font-size:12px;color:inherit}.source{display:flex;align-items:center;gap:12px;border:1px solid #d9e2db;padding:13px 15px;border-radius:10px;background:#fcfdfb;text-decoration:none}.source span.grow{flex:1;min-width:0}.source b,.source small{display:block}.source b{font-size:14px;color:var(--ink)}.source small{font:11px/1.5 var(--mono);overflow-wrap:anywhere;margin-top:3px}.source:hover{border-color:#297454}.why{padding:15px 0 3px;display:flex;gap:9px;align-items:start;font-size:13px;color:var(--mute)}.why svg{margin-top:2px}.why b{color:var(--ink)}.digit{background:#ffdfcf;padding:0 1px;color:#93250b;border-radius:2px}.action{padding:17px 22px;border-top:1px solid #e6e8e2;background:#fbfbf8}.action p{font-size:12px;color:#58665d;margin-top:8px}.action .btn{flex-grow:1}.disclose{padding:12px 0 28px;gap:11px}.disclose p{font-size:13px;color:var(--mute)}.disclose button{font:600 12px var(--mono);color:#315d4d}.report{border-top:1px solid #d3d8cf;padding:23px 0}.report .metric{font-size:24px;letter-spacing:-.05em;font-weight:700}.report p{font-size:14px;color:var(--mute);max-width:760px}.report .over{margin-bottom:5px}.report summary{font-size:14px;color:var(--forest);font-weight:bold;margin-top:16px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:7px;margin:13px 0}.cards button{background:white;border:1px solid var(--line);border-radius:7px;padding:12px 10px;font-size:13px;font-family:var(--mono)}.cards button:hover{border-color:var(--terra)}.credit{padding:20px 0 36px;border-top:1px solid #d3d8cf;font-size:13px;color:#5c695e}.credit a{color:inherit}.dialogHead{margin-bottom:15px}dialog{width:min(94%,590px);max-height:92vh;max-height:92dvh;border-radius:16px;padding:25px;border:0;color:var(--ink);box-shadow:0 20px 65px #0e231938}dialog::backdrop{background:#15262277;backdrop-filter:blur(3px)}dialog p, dialog li{font-size:14px;margin:10px 0;color:#4a564d}dialog ol{padding-left:21px}dialog textarea{width:100%;font:14px/1.6 var(--mono);padding:12px;resize:vertical;border:1px solid #c4cdc5;border-radius:9px}dialog pre{white-space:pre-wrap;word-break:break-all;background:var(--cream);font:12px/1.55 var(--mono);padding:13px;border-radius:8px;max-height:49vh;overflow:auto}dialog input[type=file]{width:100%;padding:12px 0;font-size:13px}.close{font-size:22px;height:34px;width:34px;border-radius:50%;background:var(--cream)}.alert{color:#b62411;font-size:13px;font-weight:bold;margin:8px 0}.tick{display:flex;align-items:flex-start;gap:7px;margin:13px 0;font-size:14px}.tick input{margin-top:4px}.traceNote{padding:13px;background:#f1f3ef;border-radius:9px;margin:10px 0;font-size:14px;display:block}.refs{padding:11px 0;border-bottom:1px solid var(--line)}.refs a{font-weight:bold}.refs p{font:13px/1.75 var(--mono)}.imageCanvas{position:relative;overflow:hidden;background:#efefea;border-radius:8px}.imageCanvas img{display:block;width:100%;height:auto}.imageCanvas i{position:absolute;border:3px solid var(--coral);background:#ff603514;box-shadow:0 0 0 500px #12211e21}.notice{position:fixed;bottom:23px;left:50%;transform:translateX(-50%);background:#182721;color:white;border-radius:10px;padding:11px 19px;font-size:14px;max-width:95%;box-shadow:0 5px 28px #10231142;z-index:20}.warnText{color:#ac3219}button:focus-visible,summary:focus-visible{position:relative;z-index:1}.count{font-size:12px;background:#e8eae2;padding:4px 7px;border-radius:5px}
+@media(max-width:850px){.columns{grid-template-columns:1fr}.frame{width:min(96%,640px)}.title{padding-top:26px}.title,.mini{align-items:flex-start;gap:15px}.headsub{display:none}.title p{font-size:15px}.mini .tabs{width:100%}.tabs button{flex:1}.tools{gap:13px}.detail{padding:18px}.action{padding:15px 18px}.sheet{padding:13px}.title .btn{flex-grow:1}.pairsel{width:100%;justify-content:space-between}select{max-width:76%}.title>.h{width:100%}.number{font-size:89px}.art{height:195px}.disclose{padding:17px 0}.report{padding:19px 0}.credit{gap:9px}header .frame{padding:14px 0}.status{font-size:12px}}
+@media(max-width:500px){.frame{width:92%}.headip{display:none}.brand{font-size:22px}.brand svg{width:31px;height:31px}.tools{gap:10px}.tools .plain{font-size:13px}.title h1{font-size:37px}.tabs button{font-size:12px;padding:8px 4px}.mini{gap:10px}.title .btn{font-size:13px;padding:9px}.artcopy{padding-left:15px}.art{height:169px}.number{font-size:70px}.artcopy .black{font-size:13px}.claim{grid-template-columns:17px 1fr 35px auto;padding:12px 8px;gap:7px}.claim .name{font-size:14px}.claim .pill{font-size:11px;padding:5px 6px}.panelhd{padding:15px;min-height:54px}.panelhd h2{font-size:16px}.summary{font-size:12px}.issue{font-size:20px}.compare{gap:9px}.numBox{padding:12px}.numBox strong{font-size:33px}.source{padding:10px;gap:9px}.action .btn{font-size:13px;padding:9px}.sheetfoot p{font-size:12px}.cards{grid-template-columns:1fr 1fr}.cards button{font-size:11px;padding:10px 5px}dialog{padding:18px}.report .metric{font-size:22px}.notice{width:max-content}.title>.h{gap:7px}.title p{max-width:95%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="frame h spread">
+<div class="h"><div class="brand"><svg class="logo" viewBox="0 0 30 30" width="36" height="36" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="3" d="M4 11V4h11m11 14v8H15M4 19v7h5M21 4h5v7"/><path d="m8 14 5 5 9-10" stroke="#ff6a40" stroke-width="3.6" stroke-linejoin="round" fill="none"/></svg>Fit Check</div><span class="headsub muted">Catalog review</span></div>
+<div class="h tools"><span class="status" id="badge">Local snapshot</span><button class="plain" id="library">Sources <span class="headip">↗</span></button></div></div></header>
+<main class="frame">
+<section class="h wrap spread title">
+<div><h1>Catch the wrong digit<span>.</span></h1><p>Check a US ink listing against Epson’s black ink tables before it goes live.</p></div>
+<div class="h"><button class="btn" id="import"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 14v6h16v-6" stroke="currentColor" stroke-width="2" fill="none"/></svg>Paste or import</button><button class="btn dark" id="scan"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M5 12h14" fill="none" stroke="#ff906e" stroke-width="2"/></svg>Scan image</button></div>
+</section>
+<div class="mini"><div class="tabs" role="group" aria-label="Sample listings"><button data-case="swap" aria-pressed="true">One wrong digit</button><button data-case="mask" aria-pressed="false">Unreadable digit</button><button data-case="clean" aria-pressed="false">Clean rows</button></div><label class="pairsel">Test pair <select id="pair"></select></label></div>
+<div class="columns">
+<section class="panel">
+<div class="h spread panelhd"><h2>Source listing</h2><small id="type"></small></div>
+<div class="sheet">
+<div id="art" class="art">
+<div class="artcopy"><div class="over">Refill series</div><div class="number">522</div><div class="black">Black ink bottle</div></div>
+<svg viewBox="0 0 242 240" role="img" aria-label="Illustration of a 522 black ink bottle" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="v"><stop stop-color="#131c19"/><stop offset=".08" stop-color="#36403b"/><stop offset=".23" stop-color="#434a44"/><stop offset=".37" stop-color="#1f2825"/><stop offset=".83" stop-color="#111817"/><stop offset="1" stop-color="#28312b"/></linearGradient>
+<linearGradient id="w"><stop stop-color="#cccdbe"/><stop offset=".24" stop-color="#fffef6"/><stop offset=".8" stop-color="#f3f1e7"/><stop offset="1" stop-color="#b1aea1"/></linearGradient>
+<pattern id="lines" width="3" height="6" patternUnits="userSpaceOnUse"><path stroke="#101612" stroke-opacity=".5" d="M1 0v6"/></pattern>
+<pattern id="code" width="8" height="7" patternUnits="userSpaceOnUse"><path d="M1 0v7m5-7v7" stroke="#0f1814"/><path d="M3 0v7" stroke="#0f1814" stroke-width="2"/></pattern>
+</defs>
+<circle cx="124" cy="118" r="91" fill="#ff673c"/><circle cx="124" cy="118" r="79" stroke="#ff9972" stroke-width="1.2" stroke-dasharray="1 7" fill="none"/>
+<g transform="rotate(11 114 112) translate(4,2)">
+<path d="M84 210q-7-1-7-9V90c0-16 20-23 21-34h40c0 11 21 18 21 34v111q0 8-7 9Z" fill="#302418" opacity=".17" transform="translate(8 7)"/>
+<path d="M84 210q-7-1-7-9V90c0-16 20-23 21-34h40c0 11 21 18 21 34v111q0 8-7 9Z" fill="url(#v)"/>
+<rect x="94" y="17" width="48" height="39" rx="5" fill="url(#v)"/><rect x="94" y="21" width="48" height="31" fill="url(#lines)"/><rect x="92" y="52" width="52" height="6" rx="2" fill="url(#v)"/>
+<path d="M77 101q41 4 82 0v85q-41 5-82 0Z" fill="url(#w)"/>
+<rect x="86" y="112" width="12" height="12" rx="2" fill="#19211e"/><text x="104" y="121" font-size="7" letter-spacing="2" font-weight="bold">BLACK</text>
+<text x="85" y="156" font-size="34" letter-spacing="-2" font-weight="800" fill="#17221e">522</text>
+<path d="M86 164h63" stroke="#444" stroke-width="0.8"/><rect x="86" y="171" width="43" height="8" fill="url(#code)"/><circle cx="144" cy="175" r="5" fill="#ec5f30"/>
+</g>
+<path d="m39 26 1 9 8 2-8 2-1 8-2-8-8-2 8-2zm162 137 2 9 9 2-9 2-2 9-2-9-8-2 8-2z" fill="#fffbe6"/>
+</svg></div>
+<div id="photo" class="imageCanvas" hidden><img id="image" alt="Listing scanned in this session"><i id="overlay" hidden></i></div>
+<div class="smallcap" id="caption">Illustrative seller listing · No image inference used</div>
+<h3 id="rowLabel">Claimed model compatibility</h3>
+<div id="list" class="modelList" aria-labelledby="rowLabel"></div>
+<div class="sheetfoot"><p id="progress" aria-live="polite"></p><button class="btn slim" id="export">Export CSV ↓</button></div>
+</div></section>
+<section class="panel">
+<div class="h spread panelhd"><h2>Evidence</h2><span class="summary" id="total"></span></div>
+<div id="detail" class="detail" aria-live="polite"></div>
+<div class="action" id="action"></div>
+</section>
+</div>
+<div class="h wrap spread disclose"><p id="mode"></p><button id="trace">Review log ↗</button></div>
+<section class="report"><div class="over">Independent catalog check</div><h2 class="metric">A single digit separates <span id="pairCount"></span> model pairs.</h2><p id="stat"></p>
+<details><summary>Explore all pairs</summary><div id="cards" class="cards"></div></details>
+</section>
+<noscript>Enable JavaScript to run the local listing checker. No network connection is required for the built-in examples.</noscript>
+</main>
+<footer class="credit frame h wrap spread"><span>Fit Check · KYUMIN KIM</span><span>Independent project · US market · No manufacturer affiliation</span></footer>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="h spread dialogHead"><h2 id="dialogTitle">Review</h2><button class="close" id="close" aria-label="Close dialog">×</button></div><div id="panel"></div></dialog>
+<div id="notice" role="status" class="notice" hidden></div>
+<script type="module">
+// Shared deterministic review rules. The two black ink lists are facts, not OCR outputs.
+// Public sources were checked on 13 December 2026. US market only.
+export const AS_OF = '2026-12-13';
+export const SOURCES = [
+  { ink: '522', sku: 'T522120-S', url: 'https://epson.com/InkFinder/i/C11CJ66201', models: ["ET-1910","ET-1913","ET-2400","ET-2410","ET-2418","ET-2720","ET-2800","ET-2803","ET-2840","ET-2900","ET-2903","ET-4700","ET-4800","ET-4810","ET-4903"] },
+  { ink: '502', sku: 'T502120-S', url: 'https://epson.com/i/C11CJ63201', models: ["ET-15000","ET-2700","ET-2750","ET-2760","ET-2850","ET-2980","ET-2985","ET-2988","ET-3700","ET-3710","ET-3750","ET-3760","ET-3830","ET-3843","ET-3850","ET-3930","ET-3943","ET-3950","ET-3958","ET-4750","ET-4760","ET-4850","ET-4950","ET-4955","ET-4958"] }
+];
+
+export function normalizeModel(s) {
+  return String(s ?? '').trim().toUpperCase().replace(/^ET[\s–—-]*(?=[\d?])/,'ET-');
+}
+
+export function distance(a,b) {
+  if(a.length !== b.length) return Infinity;
+  return Array.from(a).filter((c,i) => b[i] !== c).length;
+}
+
+export function riskPairs() {
+  return SOURCES[0].models.flatMap(a => SOURCES[1].models
+    .filter(b => distance(a,b)===1)
+    .map(b => [a,b,Array.from(a,(c,i) => b[i]===c ? c : '?').join('')]));
+}
+
+export function candidates(model) {
+  const m=normalizeModel(model);
+  if(!/^ET-[\d?]{4,5}$/.test(m)) return [];
+  const mask=m.includes('?');
+  return SOURCES.flatMap(s => s.models
+    .filter(v => v.length===m.length && (mask ?
+      Array.from(m).every((x,i) => x==='?' || x===v[i]) : distance(m,v)===1))
+    .map(v => ({model:v, ink:s.ink})));
+}
+
+// Live evidence can only be supplied by the server's extractor. Live mode
+// requires a positive match to an official row. Unknown is never approval.
+export function assess(row, options={}) {
+  const model=normalizeModel(row.model);
+  const ink=String(row.ink ?? '').trim();
+  const matches=SOURCES.filter(s => s.models.includes(model));
+  const base={model, ink, status:'abstain', expected:null, refs:[], alternatives:[]};
+  const hold=reason => ({...base,reason});
+  if(row.region && row.region!=='US') return hold('outside_market');
+  if(row.uncertain || !/^ET-\d{4,5}$/.test(model)) {
+    return {...hold('unclear_model'),alternatives:candidates(model)};
+  }
+  if(!/^\d{3}$/.test(ink)) return hold('unclear_ink');
+  if(options.live) {
+    const refs=(options.evidence ?? []).filter(x=>x.model===model&&/^\d{3}$/.test(x.ink));
+    if(!refs.length) return hold('no_live_evidence');
+    const codes=new Set([...refs.map(x=>x.ink), ...matches.map(x=>x.ink)]);
+    if(codes.size!==1) return {...hold('source_conflict'),refs};
+    base.refs=refs;
+    base.expected=refs[0].ink;
+  } else {
+    if(matches.length!==1) return {...hold('not_in_snapshot'),alternatives:candidates(model)};
+    const {sku,url,ink:code}=matches[0];
+    base.expected=code;
+    base.refs=[{url,model,sku,ink:code}];
+  }
+  const different=base.expected!==ink;
+  return {...base,status:different?'review':'match',reason:different?'different_code':'listed',
+    alternatives:candidates(model).filter(x=>x.ink!==base.expected)};
+}
+
+// Two columns, one row per line. Abort malformed imports rather than silently
+// dropping the very rows a merchant needs to review.
+export function parseRows(text) {
+  const lines=String(text).replace(/^\uFEFF/,'').trim().split(/\r?\n/).filter(s=>s.trim());
+  const out=[];
+  for(let i=0;i<lines.length;i++){
+    const cells=lines[i].trim().split(/[,;\t]/).map(c=>c.trim().replace(/^"([^"]*)"$/,'$1'));
+    if(i===0 && cells[0].toLowerCase()==='model' && cells.length===2 && cells[1].toLowerCase()==='ink')continue;
+    if(cells.length!==2)throw Error('Line '+(i+1)+' needs two columns, model and ink.');
+    const model=normalizeModel(cells[0]);
+    if(!/^ET-[\d?]{4,5}$/.test(model)||!/^[\d?]{3}$/.test(cells[1])) {
+      throw Error('Check line '+(i+1)+'. Use ET-2800,522 or a ? for an unreadable digit.');
+    }
+    out.push({model,ink:cells[1]});
+  }
+  if(out.length<1 || out.length>100)throw Error('Paste between 1 and 100 data rows.');
+  return out;
+}
+export function csv(matrix) {
+  return matrix.map(row=>row.map(value=>{
+    let s=String(value??'');
+    if(/^[\s]*[=+\-@]/.test(s))s="'"+s;
+    return '"'+s.replace(/"/g,'""')+'"';
+  }).join(',')).join('\r\n')+'\r\n';
+}
+export function auditCSV(results,decisions,mode) {
+  return csv([['line','model','listed_black_ink','evidence_black_ink','status','reason','merchant_decision','source','evidence_mode'],
+    ...results.map((r,i)=>[i+1,r.model,r.ink,r.expected,r.status,r.reason,decisions[i]||'pending',r.refs.map(v=>v.url).join(' | '),mode])]);
+}
+
+// Application shell. Network access is limited to the opt-in local image review.
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const link=(url,label)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>';
+const pairs=riskPairs();
+const localServer=location.origin==='http://127.0.0.1:8787';
+const names={match:'Listed',review:'Review',abstain:'Hold'};
+const labels={keep:'Checked',edit:'Edit queued',ask:'Needs proof',exclude:'Excluded'};
+const reasons={
+ listed:'The US reference lists this model under the stated black ink.',
+ different_code:'The US reference lists a different black ink for this exact model. Check the source before changing a listing.',
+ unclear_model:'The model is incomplete or marked uncertain. Request a clearer crop before making a decision.',
+ unclear_ink:'The printed ink code is incomplete. Request a clearer crop.',
+ not_in_snapshot:'This exact model is outside the two cached US lists. Check the manufacturer directly.',
+ no_live_evidence:'No explicit SKU and model pair was confirmed in live US search results. Check the log and request a source.',
+ source_conflict:'Reference codes disagree. Keep this row on hold until the manufacturer clarifies it.'
+};
+const infoIcon='<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" fill="none"/><path stroke="currentColor" stroke-width="1.7" d="M10 9v5m0-9v2"/></svg>';
+const docIcon='<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 2h7l4 4v12H5z M12 2v5h4M8 10h5m-5 4h4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+let ticket,active=0,decisions=[],sample='swap',photo='',timer;
+function message(s){
+  clearTimeout(timer);$('notice').textContent=s;$('notice').hidden=false;
+  timer=setTimeout(()=>$('notice').hidden=true,3200);
+}
+function saveFile(name,content,type='text/plain'){
+ const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');
+ a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function show(title,html){
+ $('dialogTitle').textContent=title;$('panel').innerHTML=html;
+ if(!$('modal').open)$('modal').showModal();
+}
+function marked(s,t){
+ return Array.from(s,(c,i)=>c===t[i]?esc(c):'<span class="digit">'+esc(c)+'</span>').join('');
+}
+function choice(current){
+ if(current.status==='match')return ['keep','Keep row'];
+ if(current.status==='review')return ['edit','Queue correction'];
+ return ['ask','Flag for proof'];
+}
+function step(i){
+ active=i;render();
+ const item=$('list').children[i];
+ if(item.offsetTop!==undefined){
+   const y=item.getBoundingClientRect(),container=$('list').getBoundingClientRect();
+   if(y.bottom>container.bottom)$('list').scrollTop+=y.bottom-container.bottom;
+   if(y.top<container.top)$('list').scrollTop-=container.top-y.top;
+ }
+}
+function review(i,decision){
+ decisions[i]=decision;
+ const next=ticket.results.map((x,j)=>j).filter(j=>!decisions[j]).sort((a,b)=>
+   Number(ticket.results[a].status==='match')-Number(ticket.results[b].status==='match'))[0];
+ step(decision&&next!==undefined?next:i);
+ if(decision)message(labels[decision]+' · Original preserved in CSV');
+}
+function setTicket(t,example,png=''){
+ ticket=t;sample=example;decisions=[];photo=png;
+ if(!photo)$('image').removeAttribute('src');else $('image').src=png;
+ $('photo').hidden=!photo;$('art').hidden=!sample;
+ $('caption').textContent=photo?'Submitted crop · Check the extracted rows before deciding.':
+  sample?'Illustrative seller listing · No image inference used':'Pasted or imported rows · Two-column text checked locally';
+ $('type').textContent=photo?'Image':sample?'Example':'User data';
+ $('pair').value=String(pairIndex);
+ document.querySelectorAll('[data-case]').forEach(b=>b.setAttribute('aria-pressed',String(sample===b.dataset.case)));
+ $('mode').textContent=photo?'Server run · SN64 extraction · SN22 source check where legible':
+   'US reference · 40 models · '+AS_OF+' · No provider calls';
+ $('badge').textContent=photo?'Live run':'Local snapshot';
+ $('list').scrollTop=0;
+ step(Math.max(0,t.results.findIndex(x=>x.status!=='match')));
+}
+function local(rows,example=null){setTicket({mode:'snapshot',asOf:AS_OF,rows,results:rows.map(r=>assess(r))},example)}
+let pairIndex=pairs.findIndex(x=>x[0]==='ET-2800'&&x[1]==='ET-2850');
+function tryPair(k,kind='swap'){
+ pairIndex=k;const [a,b,q]=pairs[k];
+ const more=['ET-2803','ET-4700','ET-1913','ET-2410'].filter(x=>x!==a);
+ const rows=[a,kind==='mask'?q:kind==='clean'?more[1]:b,more[0]].map(model=>({model,ink:'522'}));
+ local(rows,kind);
+}
+function render(){
+ const all=ticket.results, result=all[active], source=ticket.rows[active];
+ const count=all.filter(x=>x.status!=='match').length, done=decisions.filter(Boolean).length;
+ $('progress').textContent=done+' of '+all.length+' decisions saved in this tab';
+ $('total').textContent=count?count+' of '+all.length+' to inspect':'All '+all.length+' listed';
+ $('total').className='summary'+(count?' warn':'');
+ $('list').innerHTML=all.map((r,i)=>{
+   const s=decisions[i]?labels[decisions[i]]:names[r.status];
+   return '<button data-i="'+i+'" class="claim '+r.status+'" aria-pressed="'+(active===i)+'"><span class="idx">'+String(i+1).padStart(2,'0')+'</span><span class="name">'+esc(r.model)+'</span><span class="code">'+esc(r.ink)+'</span><span class="pill '+(decisions[i]?'marked':r.status)+'">'+s+'</span></button>'
+ }).join('');
+ const box=source.box;
+ $('overlay').hidden=!box;
+ if(box)Object.assign($('overlay').style,{left:box[0]/10+'%',top:box[1]/10+'%',width:(box[2]-box[0])/10+'%',height:(box[3]-box[1])/10+'%'});
+ const r=result,isBad=r.status==='review',title=isBad?'A different ink is listed':r.status==='match'?'This code is listed':'More evidence needed';
+ const peers=r.alternatives,alt=peers.find(x=>x.ink===r.ink)||peers[0];
+ const note=r.status==='abstain'&&peers.length?
+   'Possible readings in the snapshot: '+peers.map(p=>'<b class="mono">'+esc(p.model)+'</b> · '+esc(p.ink)).join(', ')+'. None selected.':
+   alt&&r.status!=='abstain'?'One digit away in the snapshot, <b class="mono">'+marked(alt.model,r.model)+'</b> takes <b>'+esc(alt.ink)+'</b>.':
+   'A missing reference cannot establish incompatibility.';
+ const viewAs=r.status==='abstain'?'Hold':esc(r.expected);
+ $('detail').innerHTML='<div class="summaryBlock"><span class="bigmodel">'+(alt&&r.status!=='abstain'?marked(r.model,alt.model):esc(r.model))+'</span><span class="pill '+r.status+'">'+names[r.status]+'</span></div>'+
+   '<h3 class="issue">'+title+'</h3><p class="issueText">'+esc(reasons[r.reason])+'</p>'+
+   '<div class="compare"><div class="numBox '+(isBad?'bad':'')+'"><div class="over">On listing</div><strong>'+esc(r.ink)+'</strong><small>Black ink</small></div><div class="numBox '+(r.expected?'recommend':'')+'"><div class="over">US reference</div><strong>'+viewAs+'</strong><small>'+esc(r.expected?r.refs[0].sku:'Unconfirmed')+'</small></div></div>'+
+   r.refs.slice(0,2).map(ref=>'<a class="source" href="'+esc(ref.url)+'" target="_blank" rel="noopener noreferrer">'+docIcon+'<span class="grow"><b>Epson US · '+esc(ref.sku)+'</b><small>Works With / '+esc(ref.model)+' · '+(photo?'Retrieved':AS_OF)+'</small></span><span>↗</span></a>').join('')+
+   '<div class="why">'+infoIcon+'<span>'+note+'</span></div>';
+ const [name,label]=choice(r);
+ $('action').innerHTML=decisions[active]?
+   '<div class="h spread"><b>'+labels[decisions[active]]+'</b><button class="btn slim" data-decision="">Undo decision</button></div>':
+   '<div class="h wrap"><button class="btn dark" data-decision="'+name+'">'+label+' →</button><button class="btn" data-decision="exclude">Exclude row</button></div>';
+ $('action').insertAdjacentHTML('beforeend','<p>Decisions are local. Export the CSV before loading another listing.</p>');
+}
+$('action').onclick=e=>{const b=e.target.closest('button');if(b)review(active,b.dataset.decision)};
+$('list').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ step(Number(b.dataset.i));$('list').children[active].focus({preventScroll:true});
+ if(matchMedia('(max-width:850px)').matches)$('detail').scrollIntoView({block:'nearest'});
+};
+$('pair').innerHTML=pairs.map(([a,b],i)=>'<option value="'+i+'">'+a+' / '+b+'</option>').join('');
+$('pair').onchange=()=>tryPair(Number($('pair').value));
+document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>tryPair(pairIndex,b.dataset.case));
+$('pairCount').textContent=pairs.length;
+$('stat').textContent='We compared 15 × 25 US model numbers across two ink lists. The '+pairs.length+' pairs involve '+new Set(pairs.flatMap(x=>x.slice(0,2))).size+' distinct models. This measures naming similarity, not seller errors or returns.';
+$('cards').innerHTML=pairs.map(([a,b],i)=>'<button data-i="'+i+'">'+marked(a,b)+' / '+marked(b,a)+'</button>').join('');
+$('cards').onclick=e=>{const b=e.target.closest('button');if(b){tryPair(Number(b.dataset.i));$('pair').scrollIntoView({block:'center'});$('pair').focus({preventScroll:true})}};
+$('close').onclick=()=>$('modal').close();
+$('export').onclick=()=>saveFile('fit-check-review.csv','\uFEFF'+auditCSV(ticket.results,decisions,ticket.mode),'text/csv;charset=utf-8');
+$('library').onclick=()=>show('Reference library','<p>US Epson black refill inks · '+AS_OF+'. We selected the exact black bottle SKU, collected ET models in its Works With block and removed repeated model numbers. Verify the current manufacturer page before publication.</p>'+
+ SOURCES.map(s=>'<div class="refs">'+link(s.url,s.sku+' · '+s.models.length+' models')+'<p>'+s.models.join(' · ')+'</p></div>').join('')+
+ '<p>The two lists cannot establish suitability in another region or for third-party ink. Other models need a new source.</p>');
+$('trace').onclick=()=>{
+ const text=JSON.stringify({...ticket,decisions:ticket.rows.map((_,i)=>decisions[i]||'pending')},null,2);
+ show('Review log','<p>'+(photo?'Provider timings are in milliseconds. A blank price means no cost field was returned.':'This review used local data. No model or search provider was called.')+'</p><button class="btn slim" id="saveLog">Save JSON ↓</button><pre>'+esc(text)+'</pre>');
+ $('saveLog').onclick=()=>saveFile('fit-check-log.json',text,'application/json');
+};
+$('import').onclick=()=>{
+ show('Review your rows','<p>Paste model and black ink columns from a spreadsheet, or load a CSV under 48 KB. Use ? for unreadable digits. Up to 100 rows are processed on this device.</p><label for="rows" class="over">Model, ink</label><textarea spellcheck="false" id="rows" rows="7">model,ink\nET-2800,522\nET-2850,522\nET-28?0,522\nET-15000,502</textarea>'+
+   '<input type="file" id="csv" aria-label="Load CSV" accept=".txt,.csv,.tsv"><p class="alert" role="alert" id="problem"></p><button id="apply" class="btn dark">Check rows →</button>');
+ $('csv').onchange=async e=>{const f=e.target.files[0];if(!f)return;const area=$('rows'),error=$('problem');
+   if(f.size>48000){error.textContent='Choose a file smaller than 48 KB.';return}
+   try{area.value=await f.text();error.textContent=''}catch{error.textContent='Could not read the file.'}};
+ $('apply').onclick=()=>{try{const rows=parseRows($('rows').value);$('modal').close();local(rows)}catch(err){$('problem').textContent=err.message}};
+};
+
+
+// A generated PNG is a seller fixture, not the result of a provider call.
+function samplePNG() {
+ const c=document.createElement('canvas');c.width=900;c.height=570;
+ const g=c.getContext('2d');
+ g.fillStyle='#f6f5ef';g.fillRect(0,0,900,570);
+ g.fillStyle='#18241e';g.font='bold 44px Arial';g.fillText('US • Black ink refill',56,80);
+ g.font='bold 25px Arial';g.fillText('PRINTER MODEL',56,156);g.fillText('BLACK INK',600,156);
+ const p=pairs[pairIndex],values=[p[0],p[1],p[0]==='ET-2803'?'ET-2400':'ET-2803'];
+ values.forEach((v,i)=>{
+  g.fillStyle='#fff';g.fillRect(48,180+112*i,804,104);
+  g.fillStyle='#162620';g.font='bold 48px monospace';g.fillText(v,67,250+i*112);g.fillText('522',606,250+i*112);
+ });
+ return c.toDataURL('image/png');
+}
+async function asPNG(file){
+ if(!file||!['image/png','image/jpeg'].includes(file.type)||file.size>6*1024*1024)throw Error('Choose a PNG or JPEG under 6 MB.');
+ const bitmap=await createImageBitmap(file);
+ const c=document.createElement('canvas'),f=Math.min(1,1500/Math.max(bitmap.width,bitmap.height));
+ c.width=Math.max(1,Math.round(bitmap.width*f));c.height=Math.max(1,Math.round(bitmap.height*f));
+ const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+ g.drawImage(bitmap,0,0,c.width,c.height);bitmap.close();
+ const output=c.toDataURL('image/png');
+ if(output.length>2800000)throw Error('Choose a smaller crop with up to four visible rows.');
+ return output;
+}
+const errorCopy={
+ TOO_MANY_ROWS:'Crop the table to at most four claims.',
+ VISION_INCOMPLETE:'The provider did not return a complete answer.',
+ VISION_FORMAT:'The model did not return structured rows.',
+ VISION_EMPTY:'No visible model claims were found.',
+ IMAGE_FORMAT:'Use a smaller PNG or JPEG.',
+ LOCKED:'This local session has no remaining live runs.',
+ UPSTREAM_UNAVAILABLE:'The model request failed. Check access and credits.'
+};
+$('scan').onclick=async()=>{
+ show('Scan a product image','<p>Chutes (SN64) reads up to four model and ink claims. Desearch (SN22) looks for a US manufacturer record for each legible model. Conflicting or unconfirmed rows stay on hold.</p>'+
+   '<button class="btn slim" id="png">Download a sample PNG ↓</button><div class="traceNote" id="liveState">Checking local availability…</div><div id="liveForm"></div>');
+ $('png').onclick=()=>{const a=document.createElement('a');a.href=samplePNG();a.download='sample-ink-listing.png';a.click()};
+ const state=$('liveState'),form=$('liveForm');
+ let access;
+ if(localServer){
+   try{access=await (await fetch('/api/status',{cache:'no-store'})).json()}catch{}
+ }
+ if(!access?.remaining){
+   state.textContent=access?.ready?'The one-run allowance has been used. Check provider balances before any manual restart.':
+    'Local-only demo. To review a photo, run node server.mjs from the project on your computer with both provider keys and confirmed credit limits. This page never asks for an API key.';
+   form.innerHTML='<button class="btn dark" id="toPaste">Check typed rows instead</button>';
+   form.querySelector('#toPaste').onclick=()=>$('import').click();return;
+ }
+ state.textContent='One live review available. Use a cropped, non-sensitive image you own. The crop is sent to Chutes and up to four model queries to Desearch. The server may read one official page per search.';
+ form.innerHTML='<input id="pic" aria-label="Listing image" type="file" accept="image/png,image/jpeg"><label class="tick"><input id="confirmLive" type="checkbox"><span>I consent to sending this image and have verified existing provider credit limits and disabled extra billing.</span></label><button class="btn dark" id="goLive">Run one live check</button><p class="alert" id="scanFail" role="alert"></p>';
+ const btn=form.querySelector('#goLive'),error=form.querySelector('#scanFail');
+ btn.onclick=async()=>{
+   if(!form.querySelector('#confirmLive').checked){error.textContent='Confirm credit limits and image transfer first.';return}
+   let png;
+   btn.disabled=true;error.textContent='';
+   try{png=await asPNG(form.querySelector('#pic').files[0])}
+   catch(e){error.textContent=e.message;btn.disabled=false;return}
+   if(!form.isConnected||!$('modal').open)return;
+   btn.textContent='Checking evidence…';
+   try{
+     const res=await fetch('/api/review',{method:'POST',headers:{'Content-Type':'application/json','X-Fit-Check':'confirm'},body:JSON.stringify({image:png,confirm:true})});
+     const report=await res.json();
+     if(!res.ok)throw Error(errorCopy[report.error]||'The local server could not complete the review.');
+     setTicket(report,null,png);$('modal').close();
+     message('Review every extracted row against the crop before exporting.');
+   }catch(e){error.textContent=e.message+' No automatic retries.'}
+   finally{btn.textContent='Run closed'}
+ };
+};
+tryPair(pairIndex);
+</script>
+</body>
+</html>
