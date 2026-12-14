@@ -148,7 +148,7 @@ test('HTTP handler rejects file paths, missing origin, missing consent and repea
   assert.equal(n,1);
   assert.equal((await (await request(url+'/api/status')).json()).remaining,0);
 });
-test('self-contained browser script smoke test in a stub DOM, including pair switch, decision and export state',()=>{
+function bootExample(){
   const html=read('index.html');
   assert.ok(html.includes(read('core.mjs').trim()));
   const script=html.split('<script type="module">')[1].split('</script>')[0].replaceAll('export ','');
@@ -157,6 +157,10 @@ test('self-contained browser script smoke test in a stub DOM, including pair swi
   const context={document:{getElementById:get,querySelectorAll:()=>[]},location:{origin:'null'},clearTimeout(){},setTimeout(){}};
   const run=s=>runInNewContext(s,context,{timeout:2000});
   run(script);
+  return {els,run,context};
+}
+test('self-contained browser script smoke test in a stub DOM, including pair switch, decision and export state',()=>{
+  const {els,run}=bootExample();
   assert.equal(els.total.textContent,'1 of 3 to inspect');
   assert.ok(els.detail.innerHTML.includes('T502120-S'));
   run("review(1,'edit')");
@@ -165,4 +169,44 @@ test('self-contained browser script smoke test in a stub DOM, including pair swi
   assert.ok(els.detail.innerHTML.includes('More evidence needed'));
   run("tryPair(pairIndex,'clean')");
   assert.equal(els.total.textContent,'All 3 listed');
+});
+
+test('all 15 guided swaps highlight the selected partner in both directions',()=>{
+  const {els,run}=bootExample();
+  for(const [i,[a,b]] of riskPairs().entries()){
+    run('tryPair('+i+')');
+    for(const [row,partner] of [[1,a],[0,b]]){
+      run('step('+row+')');
+      const detail=els.detail.innerHTML.replace(/<[^>]*>/g,'');
+      assert.ok(detail.includes('in the snapshot, '+partner+' takes'),detail);
+    }
+  }
+});
+test('PNG export follows all three example types and never includes customer rows',()=>{
+  const {run,context}=bootExample();
+  const printed=[];
+  context.document.createElement=()=>({getContext:()=>({fillRect(){},fillText(text,x){if(x===67) printed.push(text)}}),toDataURL:()=>''});
+  for(const [i,[a,b,q]] of riskPairs().entries()){
+    for(const kind of ['swap','mask','clean']){
+      printed.length=0;
+      run("tryPair("+i+",'"+kind+"');samplePNG()");
+      assert.deepEqual(printed,Array.from(run('ticket.rows.map(r=>r.model)')));
+      assert.equal(printed[0],a);
+      if(kind!=='clean') assert.equal(printed[1],kind==='mask'?q:b);
+      else assert.ok(printed.every(m=>SOURCES[0].models.includes(m)));
+    }
+  }
+  printed.length=0;
+  run("local([{model:'PRIVATE',ink:'999'}]);samplePNG()");
+  assert.equal(printed.length,3);
+  assert.ok(!printed.includes('PRIVATE'));
+});
+test('an obscured ink code never marks a clear model as unreadable',()=>{
+  const [partial]=parseVision(finish([{...original,ink:'5??'}]));
+  assert.equal(partial.uncertain,true);
+  for(const options of [{},{live:true,evidence:[]}]){
+    assert.equal(assess(partial,options).reason,'unclear_ink');
+    assert.equal(assess(partial,options).status,'abstain');
+    assert.equal(assess({...partial,model:'ET-28?0'},options).reason,'unclear_model');
+  }
 });

@@ -40,10 +40,11 @@ export function assess(row, options={}) {
   const base={model, ink, status:'abstain', expected:null, refs:[], alternatives:[]};
   const hold=reason => ({...base,reason});
   if(row.region && row.region!=='US') return hold('outside_market');
-  if(row.uncertain || !/^ET-\d{4,5}$/.test(model)) {
+  if(!/^ET-\d{4,5}$/.test(model)) {
     return {...hold('unclear_model'),alternatives:candidates(model)};
   }
   if(!/^\d{3}$/.test(ink)) return hold('unclear_ink');
+  if(row.uncertain) return hold('unclear_model');
   if(options.live) {
     const refs=(options.evidence ?? []).filter(x=>x.model===model&&/^\d{3}$/.test(x.ink));
     if(!refs.length) return hold('no_live_evidence');

@@ -112,10 +112,11 @@ export function assess(row, options={}) {
   const base={model, ink, status:'abstain', expected:null, refs:[], alternatives:[]};
   const hold=reason => ({...base,reason});
   if(row.region && row.region!=='US') return hold('outside_market');
-  if(row.uncertain || !/^ET-\d{4,5}$/.test(model)) {
+  if(!/^ET-\d{4,5}$/.test(model)) {
     return {...hold('unclear_model'),alternatives:candidates(model)};
   }
   if(!/^\d{3}$/.test(ink)) return hold('unclear_ink');
+  if(row.uncertain) return hold('unclear_model');
   if(options.live) {
     const refs=(options.evidence ?? []).filter(x=>x.model===model&&/^\d{3}$/.test(x.ink));
     if(!refs.length) return hold('no_live_evidence');
@@ -257,7 +258,11 @@ function render(){
  $('overlay').hidden=!box;
  if(box)Object.assign($('overlay').style,{left:box[0]/10+'%',top:box[1]/10+'%',width:(box[2]-box[0])/10+'%',height:(box[3]-box[1])/10+'%'});
  const r=result,isBad=r.status==='review',title=isBad?'A different ink is listed':r.status==='match'?'This code is listed':'More evidence needed';
- const peers=r.alternatives,alt=peers.find(x=>x.ink===r.ink)||peers[0];
+ const peers=r.alternatives;
+ // In the guided comparison, keep the chosen pair together in either direction.
+ const [a,b]=pairs[pairIndex];
+ const peerModel=sample==='swap' ? (r.model===a ? b : r.model===b ? a : null) : null;
+ const alt=peers.find(x=>x.model===peerModel)||peers.find(x=>x.ink===r.ink)||peers[0];
  const note=r.status==='abstain'&&peers.length?
    'Possible readings in the snapshot: '+peers.map(p=>'<b class="mono">'+esc(p.model)+'</b> · '+esc(p.ink)).join(', ')+'. None selected.':
    alt&&r.status!=='abstain'?'One digit away in the snapshot, <b class="mono">'+marked(alt.model,r.model)+'</b> takes <b>'+esc(alt.ink)+'</b>.':
@@ -314,7 +319,9 @@ function samplePNG() {
  g.fillStyle='#f6f5ef';g.fillRect(0,0,900,570);
  g.fillStyle='#18241e';g.font='bold 44px Arial';g.fillText('US • Black ink refill',56,80);
  g.font='bold 25px Arial';g.fillText('PRINTER MODEL',56,156);g.fillText('BLACK INK',600,156);
- const p=pairs[pairIndex],values=[p[0],p[1],p[0]==='ET-2803'?'ET-2400':'ET-2803'];
+ // Export only the selected teaching example. Never put imported merchant data in a sample.
+ const [a,b]=pairs[pairIndex];
+ const values=sample ? ticket.rows.map(row=>row.model) : [a,b,a==='ET-2803'?'ET-2400':'ET-2803'];
  values.forEach((v,i)=>{
   g.fillStyle='#fff';g.fillRect(48,180+112*i,804,104);
   g.fillStyle='#162620';g.font='bold 48px monospace';g.fillText(v,67,250+i*112);g.fillText('522',606,250+i*112);
